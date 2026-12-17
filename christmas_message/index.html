@@ -16,11 +16,19 @@
       --remaining: 143;
     }
     * { box-sizing: border-box; }
-    html, body { min-height: 100%; overflow-x: hidden; }
+    /* html, body { min-height: 100%; overflow-x: hidden; } */
+    html {
+      min-height: 100%;
+      overflow-x: clip;
+    }
+    html.letter-open {
+      overflow: hidden;
+    }
     body {
       margin: 0;
       min-height: 100svh;
-      overflow-x: hidden;
+      /* overflow-x: hidden; */
+      overflow-x: clip;
       color: var(--cream);
       font-family: Georgia, "Times New Roman", serif;
       background:
@@ -29,7 +37,7 @@
         linear-gradient(145deg, #211720, #121116 70%);
     }
     button { font: inherit; }
-    .snow {
+    /* .snow {
       position: fixed;
       inset: 0;
       z-index: 10;
@@ -45,6 +53,32 @@
       animation: fall var(--duration) linear var(--delay) infinite;
       left: var(--left);
       text-shadow: 0 0 8px rgba(255,255,255,.35);
+    } */
+    .snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100lvh;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+      overflow: clip;
+      contain: strict;
+    }
+    
+    .flake {
+      position: absolute;
+      top: -12px;
+      left: var(--left);
+      color: rgba(255, 246, 230, .72);
+      font-size: var(--size);
+      line-height: 1;
+      opacity: var(--opacity);
+      transform-origin: center;
+      text-shadow: 0 0 8px rgba(255, 255, 255, .35);
+      animation: fall var(--duration) linear var(--delay) infinite;
     }
 
     /* Envelope / wrapper stage */
@@ -179,6 +213,13 @@
       font: 11px/1.4 system-ui, sans-serif;
       letter-spacing: .12em;
       text-transform: uppercase;
+    }
+    .slash-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      overflow: clip;
+      pointer-events: none;
     }
     .slash-line {
       position: absolute;
@@ -376,7 +417,22 @@
       transform: translateX(-50%);
       box-shadow: 0 0 16px rgba(235,212,164,.65);
     }
-    @keyframes fall { to { transform: translate3d(28px, 110svh, 0) rotate(260deg); } }
+    /* @keyframes fall { to { transform: translate3d(28px, 110svh, 0) rotate(260deg); } } */
+    @keyframes fall {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+    
+      to {
+        transform: translate3d(
+          28px, calc(100vh + 32px), 0
+        ) rotate(260deg);
+    
+        transform: translate3d(
+          28px, calc(100lvh + 32px), 0
+        ) rotate(260deg);
+      }
+    }
     @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes heartbeat {
       0%, 100% { transform: scale(1); }
@@ -441,7 +497,10 @@
           <div class="wrapper-seal" aria-hidden="true">♡</div>
           <div class="wrapper-label">A gift sealed with love</div>
         </div>
-        <div class="slash-line" id="slashLine"></div>
+        <!-- <div class="slash-line" id="slashLine"></div> -->
+        <div class="slash-layer">
+          <div class="slash-line" id="slashLine"></div>
+        </div>
         <div class="slash-hint">Swipe / slash anywhere on the wrapper</div>
       </div>
 
