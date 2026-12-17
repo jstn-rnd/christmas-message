@@ -94,7 +94,8 @@
       height: clamp(270px, 76vw, 350px);
       margin: 0 auto 25px;
       perspective: 1100px;
-      touch-action: pan-y;
+      touch-action: none;
+      -webkit-touch-callout: none;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -505,7 +506,7 @@
       function slash(x, y) {
         if (opening || remaining <= 0) return;
         const now = Date.now();
-        if (now - lastSlashAt < 100) return;
+        if (now - lastSlashAt < 40) return;
         lastSlashAt = now;
         remaining -= 1;
         renderCounter();
@@ -525,25 +526,49 @@
         }, 850);
       }
 
-      // Each distinct swipe gesture counts as one slash. A quick tap also counts,
-      // making the interaction usable with either a finger or mouse.
+      // Keep one finger down and rub back and forth.
+      // Each change of direction counts as a slash.
+      const MIN_MOVE = 6;      // px: smallest movement that registers
+      const LONG_STROKE = 60;  // px: long strokes and circles also keep counting
+      let travelled = 0;
+
       scene.addEventListener("pointerdown", (event) => {
-        if (opening || remaining <= 0) return;
-        pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        if (opening || pointerStart) return;
+        pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId, dx: 0, dy: 0 };
+        travelled = 0;
         try { scene.setPointerCapture(event.pointerId); } catch (_) {}
       });
-      scene.addEventListener("pointerup", (event) => {
-        if (!pointerStart || pointerStart.id !== event.pointerId) return;
-        const start = pointerStart;
-        pointerStart = null;
-        const dx = event.clientX - start.x;
-        const dy = event.clientY - start.y;
-        // Count only an intentional swipe/slash, not an accidental tap.
-        if (Math.hypot(dx, dy) >= 20) {
+
+      scene.addEventListener("pointermove", (event) => {
+        const p = pointerStart;
+        if (!p || p.id !== event.pointerId) return;
+        const dx = event.clientX - p.x;
+        const dy = event.clientY - p.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < MIN_MOVE) return;
+
+        const firstMove = p.dx === 0 && p.dy === 0;
+        const turnedBack = dx * p.dx + dy * p.dy < 0;
+        travelled += distance;
+
+        if (firstMove || turnedBack || travelled >= LONG_STROKE) {
           slash(event.clientX, event.clientY);
+          travelled = 0;
         }
+        p.x = event.clientX;
+        p.y = event.clientY;
+        p.dx = dx;
+        p.dy = dy;
       });
-      scene.addEventListener("pointercancel", () => { pointerStart = null; });
+
+      const endSwipe = (event) => {
+        if (pointerStart && pointerStart.id === event.pointerId) pointerStart = null;
+      };
+      scene.addEventListener("pointerup", endSwipe);
+      scene.addEventListener("pointercancel", endSwipe);
+
+      // Stops the page from scrolling or bouncing while rubbing the wrapper.
+      scene.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
 
       resetButton.addEventListener("click", () => {
         if (opening) return;
