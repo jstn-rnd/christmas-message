@@ -934,7 +934,7 @@
 
       <button
         class="reset"
-        id="resetButton"
+        id="messageResetButton"
         type="button"
         aria-label="Start again"
       >
@@ -1043,6 +1043,7 @@
       const damageLayer = document.getElementById("damageLayer");
       const letter = document.getElementById("letter");
       const resetButton = document.getElementById("resetButton");
+      const messageResetButton = document.getElementById("messageResetButton");
 
       function renderCounter() {
         counter.textContent = String(remaining);
@@ -1271,6 +1272,10 @@
         wrapper.classList.remove("pumping");
 
         renderCounter();
+      });
+      
+      messageResetButton.addEventListener("click", () => {
+        window.location.reload();
       });
 
       // =========================
