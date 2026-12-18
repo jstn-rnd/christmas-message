@@ -610,7 +610,7 @@
     }
 
     /* Shared pendant image dimensions */
-    .pendant-stage {
+    /* .pendant-stage {
       position: relative;
       flex: 0 0 auto;
       width: min(100%, 360px);
@@ -618,7 +618,7 @@
       display: grid;
       place-items: center;
       margin: 4px auto 12px;
-    }
+    } */
 
     /* Page 2: Main pendant image */
     .pendant-image {
@@ -626,12 +626,12 @@
       width: 100%;
       height: 100%; */
       position: absolute;
-      z-index: -1;
-      top: 50%;
+      top: 55%;
       left: 50%;
       width: min(100%, 360px);
       height: clamp(220px, 38vh, 340px);
       object-fit: contain;
+      transform: translate(-50%, -50%);
       opacity: 1;
       transition: opacity .3s ease-in-out;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
@@ -641,7 +641,7 @@
     .pendant-watermark {
       position: absolute;
       z-index: -1;
-      top: 50%;
+      top: 55%;
       left: 50%;
       width: min(100%, 360px);
       height: clamp(220px, 38vh, 340px);
@@ -797,10 +797,10 @@
         margin-top: 22px;
       }
 
-      .pendant-stage {
+      /* .pendant-stage {
         width: min(100%, 360px);
         height: clamp(220px, 38vh, 340px);
-      }
+      } */
 
       .pendant-watermark {
         width: min(100%, 360px);
@@ -940,13 +940,13 @@
 
           <div class="divider" aria-hidden="true"></div>
 
-          <div class="pendant-stage">
-            <img
-              src="pendant.png"
-              alt="Pendant"
-              class="pendant-image"
-            >
-          </div>
+          <!-- <div class="pendant-stage"> -->
+          <img
+            src="pendant.png"
+            alt="Pendant"
+            class="pendant-image"
+          >
+          <!-- </div> -->
 
           <p class="pendant-caption">
             A little reminder of the warmth you carry with you.
