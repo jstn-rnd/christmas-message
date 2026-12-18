@@ -628,34 +628,28 @@
       // =========================
       const backgroundMusic = document.getElementById("backgroundMusic");
       const volumeSlider = document.getElementById("volumeSlider");
-
-      backgroundMusic.volume = Number(volumeSlider.value);
-      backgroundMusic.loop = false;
-
-      // Update volume independently of the wrapper interaction.
-      volumeSlider.addEventListener("input", () => {
-        backgroundMusic.volume = Number(volumeSlider.value);
+      
+      backgroundMusic.volume = 0.35;
+      
+      volumeSlider.addEventListener("input", function () {
+          backgroundMusic.volume = this.value;
       });
-
-      // Try autoplay when the page loads.
-      backgroundMusic.play().catch(() => {
-        // Browsers may block autoplay until the visitor interacts.
-      });
-
-      // Start music on the first user interaction if autoplay was blocked.
-      function startBackgroundMusic() {
-        if (backgroundMusic.paused) {
-          backgroundMusic.play().catch(() => {});
-        }
+      
+      async function startBackgroundMusic() {
+          if (!backgroundMusic.paused) return;
+      
+          try {
+              await backgroundMusic.play();
+      
+              document.removeEventListener("pointerdown", startBackgroundMusic);
+              document.removeEventListener("keydown", startBackgroundMusic);
+          } catch (error) {
+              console.log("Music playback was blocked:", error);
+          }
       }
-
-      document.addEventListener("pointerdown", startBackgroundMusic, {
-        once: true
-      });
-
-      document.addEventListener("keydown", startBackgroundMusic, {
-        once: true
-      });
+      
+      document.addEventListener("pointerdown", startBackgroundMusic);
+      document.addEventListener("keydown", startBackgroundMusic);
 
       // =========================
       // WRAPPER INTERACTION
