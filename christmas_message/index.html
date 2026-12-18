@@ -609,63 +609,52 @@
       max-width: 520px;
     }
 
-    /* Subtle necklace watermark */
+    /* Shared pendant image dimensions */
+    .pendant-stage {
+      position: relative;
+      flex: 0 0 auto;
+      width: min(100%, 360px);
+      height: clamp(220px, 38vh, 340px);
+      display: grid;
+      place-items: center;
+      margin: 4px auto 12px;
+    }
+
+    /* Page 2: Main pendant image */
+    .pendant-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 1;
+      transition: opacity .3s ease-in-out;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+    }
+
+    /* Other pages: Same pendant as a background watermark */
     .pendant-watermark {
       position: absolute;
       z-index: -1;
       top: 50%;
       left: 50%;
-      width: min(66%, 350px);
-      height: auto;
-      max-height: 75%;
-      transform: translate(-50%, -50%);
-      color: var(--gold);
-      opacity: .12;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .pendant-watermark path {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    /* Pendant image page */
-    .pendant-image-placeholder {
-      width: min(100%, 340px);
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      margin-top: 8px;
-      border: 1px dashed rgba(235, 212, 164, .28);
-      border-radius: 18px;
-      background: rgba(235, 212, 164, .025);
-      color: rgba(235, 212, 164, .55);
-    }
-
-    .pendant-image-placeholder i {
-      font-size: clamp(4rem, 15vw, 7rem);
-    }
-
-    .pendant-image-placeholder span {
-      display: block;
-      margin-top: 12px;
-      font: 10px/1.5 system-ui, sans-serif;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    /* When the actual pendant image is ready */
-    .pendant-image {
-      display: block;
       width: min(100%, 360px);
-      max-height: 440px;
+      height: clamp(220px, 38vh, 340px);
       object-fit: contain;
-      margin: 4px auto 0;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+      transform: translate(-50%, -50%);
+      opacity: .13;
+      pointer-events: none;
+      transition: opacity .3s ease-in-out;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .15));
+    }
+
+    /* Pendant caption */
+    .pendant-caption {
+      max-width: 340px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font: 13px/1.7 system-ui, sans-serif;
+      letter-spacing: .025em;
+      text-align: center;
     }
 
     .letter-navigation {
@@ -801,13 +790,14 @@
         margin-top: 22px;
       }
 
-      .pendant-watermark {
-        width: 75%;
-        max-height: 70%;
+      .pendant-stage {
+        width: min(100%, 360px);
+        height: clamp(220px, 38vh, 340px);
       }
 
-      .pendant-image-placeholder {
-        width: min(100%, 280px);
+      .pendant-watermark {
+        width: min(100%, 360px);
+        height: clamp(220px, 38vh, 340px);
       }
     }
 
@@ -908,12 +898,12 @@
         <!-- PAGE 1: CHRISTMAS COVER -->
         <section class="message-page active" data-page="0">
 
-          <svg class="pendant-watermark" viewBox="0 0 240 280" aria-hidden="true">
-            <path d="M35 10 C45 105 78 137 120 153 C162 137 195 105 205 10"/>
-            <path d="M120 151 L120 177"/>
-            <path d="M120 188 C107 172 87 183 94 202 C99 217 120 231 120 231 C120 231 141 217 146 202 C153 183 133 172 120 188Z"/>
-            <path d="M120 188 C115 181 106 181 101 187"/>
-          </svg>
+          <img
+            src="pendant.png"
+            alt=""
+            class="pendant-watermark"
+            aria-hidden="true"
+          >
 
           <div class="eyebrow">A Christmas wish</div>
 
@@ -934,32 +924,38 @@
           </p>
         </section>
 
-        <!-- PAGE 2: PENDANT IMAGE -->
+        <!-- PAGE 2: MAIN PENDANT IMAGE -->
         <section class="message-page" data-page="1">
+
           <div class="eyebrow">A little something to keep</div>
 
           <h2>A Warmth That Stays</h2>
 
           <div class="divider" aria-hidden="true"></div>
 
-          <!-- Replace this placeholder with your actual pendant image later. -->
-          <div class="pendant-image-placeholder" aria-label="Pendant image placeholder">
-            <div>
-              <i class="fa-regular fa-image" aria-hidden="true"></i>
-              <span>Your pendant goes here</span>
-            </div>
+          <div class="pendant-stage">
+            <img
+              src="pendant.png"
+              alt="Pendant"
+              class="pendant-image"
+            >
           </div>
+
+          <p class="pendant-caption">
+            A little reminder of the warmth you carry with you.
+          </p>
+
         </section>
 
         <!-- PAGE 3: THE PENDANT, PART 1 -->
         <section class="message-page" data-page="2">
 
-          <svg class="pendant-watermark" viewBox="0 0 240 280" aria-hidden="true">
-            <path d="M35 10 C45 105 78 137 120 153 C162 137 195 105 205 10"/>
-            <path d="M120 151 L120 177"/>
-            <path d="M120 188 C107 172 87 183 94 202 C99 217 120 231 120 231 C120 231 141 217 146 202 C153 183 133 172 120 188Z"/>
-            <path d="M120 188 C115 181 106 181 101 187"/>
-          </svg>
+          <img
+            src="pendant.png"
+            alt=""
+            class="pendant-watermark"
+            aria-hidden="true"
+          >
 
           <div class="eyebrow">A little something to keep</div>
 
@@ -982,12 +978,12 @@
         <!-- PAGE 4: THE PENDANT, PART 2 -->
         <section class="message-page" data-page="3">
 
-          <svg class="pendant-watermark" viewBox="0 0 240 280" aria-hidden="true">
-            <path d="M35 10 C45 105 78 137 120 153 C162 137 195 105 205 10"/>
-            <path d="M120 151 L120 177"/>
-            <path d="M120 188 C107 172 87 183 94 202 C99 217 120 231 120 231 C120 231 141 217 146 202 C153 183 133 172 120 188Z"/>
-            <path d="M120 188 C115 181 106 181 101 187"/>
-          </svg>
+          <img
+            src="pendant.png"
+            alt=""
+            class="pendant-watermark"
+            aria-hidden="true"
+          >
 
           <div class="eyebrow">A little something to keep</div>
 
@@ -1013,12 +1009,12 @@
         <!-- PAGE 5: ORIGINAL LETTER, PART 1 -->
         <section class="message-page" data-page="4">
 
-          <svg class="pendant-watermark" viewBox="0 0 240 280" aria-hidden="true">
-            <path d="M35 10 C45 105 78 137 120 153 C162 137 195 105 205 10"/>
-            <path d="M120 151 L120 177"/>
-            <path d="M120 188 C107 172 87 183 94 202 C99 217 120 231 120 231 C120 231 141 217 146 202 C153 183 133 172 120 188Z"/>
-            <path d="M120 188 C115 181 106 181 101 187"/>
-          </svg>
+          <img
+            src="pendant.png"
+            alt=""
+            class="pendant-watermark"
+            aria-hidden="true"
+          >
 
           <div class="eyebrow">A letter from my heart</div>
 
@@ -1043,12 +1039,12 @@
         <!-- PAGE 6: ORIGINAL LETTER, PART 2 -->
         <section class="message-page" data-page="5">
 
-          <svg class="pendant-watermark" viewBox="0 0 240 280" aria-hidden="true">
-            <path d="M35 10 C45 105 78 137 120 153 C162 137 195 105 205 10"/>
-            <path d="M120 151 L120 177"/>
-            <path d="M120 188 C107 172 87 183 94 202 C99 217 120 231 120 231 C120 231 141 217 146 202 C153 183 133 172 120 188Z"/>
-            <path d="M120 188 C115 181 106 181 101 187"/>
-          </svg>
+          <img
+            src="pendant.png"
+            alt=""
+            class="pendant-watermark"
+            aria-hidden="true"
+          >
 
           <div class="eyebrow">A letter from my heart</div>
 
