@@ -1257,6 +1257,11 @@
 
       resetButton.addEventListener("click", () => {
         if (opening) return;
+        
+        if (letter.getAttribute("aria-hidden") === "false") {
+          window.location.reload();
+          return;
+        }
 
         remaining = TOTAL;
 
@@ -1266,7 +1271,6 @@
         wrapper.classList.remove("pumping");
 
         renderCounter();
-        window.location.reload();
       });
 
       // =========================
