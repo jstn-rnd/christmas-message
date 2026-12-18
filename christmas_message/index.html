@@ -465,7 +465,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(30px, 7vw, 76px) clamp(22px, 8vw, 82px);
+      /* padding: clamp(30px, 7vw, 76px) clamp(22px, 8vw, 82px); */
+      padding: clamp(30px, 7vw, 76px) clamp(22px, 8vw, 82px) 145px;
       text-align: center;
       border: 1px solid rgba(235, 212, 164, .38);
       border-radius: 28px;
@@ -664,14 +665,14 @@
       z-index: 2;
     }
 
-    .letter-navigation {
+    /* .letter-navigation {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 12px;
       margin-top: 28px;
       z-index: 2;
-    }
+    } */
 
     .page-dot {
       width: 8px;
@@ -691,12 +692,39 @@
       transform: scale(1.25);
     }
 
-    .page-hint {
+    /* .page-hint {
       margin-top: 14px;
       color: rgba(226, 213, 206, .48);
       font: 10px/1.5 system-ui, sans-serif;
       letter-spacing: .16em;
       text-transform: uppercase;
+    } */
+
+    /* Keep navigation controls anchored at the bottom of the card */
+    .letter-navigation {
+      position: absolute;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%);
+      margin-top: 0;
+    }
+    
+    .page-hint {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 55px;
+      margin-top: 0;
+      text-align: center;
+    }
+    
+    #messageResetButton {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      margin-top: 0;
+      white-space: nowrap;
     }
 
     @keyframes page-in {
@@ -760,7 +788,8 @@
       .letter .card {
         min-height: calc(100svh - 24px);
         border-radius: 22px;
-        padding: 76px 26px 62px;
+        /* padding: 76px 26px 62px; */
+        padding: 76px 26px 145px;
       }
 
       .card::before {
