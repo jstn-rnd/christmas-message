@@ -631,25 +631,28 @@
       
       backgroundMusic.volume = 0.35;
       
-      volumeSlider.addEventListener("input", function () {
-          backgroundMusic.volume = this.value;
+      // Attempt autoplay immediately upon opening the website
+      backgroundMusic.play().catch((error) => {
+          console.log("Autoplay blocked. Waiting for user interaction.");
       });
       
-      async function startBackgroundMusic() {
-          if (!backgroundMusic.paused) return;
-      
-          try {
-              await backgroundMusic.play();
-      
-              document.removeEventListener("pointerdown", startBackgroundMusic);
-              document.removeEventListener("keydown", startBackgroundMusic);
-          } catch (error) {
-              console.log("Music playback was blocked:", error);
+      // Start music on the first interaction if autoplay was blocked
+      document.addEventListener("pointerdown", function startMusic() {
+          if (backgroundMusic.paused) {
+              backgroundMusic.play().catch(console.error);
           }
-      }
+      }, { once: true });
       
-      document.addEventListener("pointerdown", startBackgroundMusic);
-      document.addEventListener("keydown", startBackgroundMusic);
+      document.addEventListener("keydown", function startMusic() {
+          if (backgroundMusic.paused) {
+              backgroundMusic.play().catch(console.error);
+          }
+      }, { once: true });
+      
+      // Volume control
+      volumeSlider.addEventListener("input", function () {
+          backgroundMusic.volume = Number(this.value);
+      });
 
       // =========================
       // WRAPPER INTERACTION
