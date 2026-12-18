@@ -67,7 +67,7 @@
       overflow: clip;
       contain: strict;
     }
-    
+
     .flake {
       position: absolute;
       top: -12px;
@@ -468,12 +468,12 @@
       from {
         transform: translate3d(0, 0, 0) rotate(0deg);
       }
-    
+
       to {
         transform: translate3d(
           28px, calc(100vh + 32px), 0
         ) rotate(260deg);
-    
+
         transform: translate3d(
           28px, calc(100lvh + 32px), 0
         ) rotate(260deg);
@@ -518,6 +518,70 @@
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+      }
+    }
+
+    /* YouTube player: kept in its own block so it can be removed separately. */
+    #iyaMusicPlayer {
+      position: fixed;
+      z-index: 30;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      width: 220px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 1px solid rgba(235,212,164,.55);
+      border-radius: 10px;
+      background: #100d12;
+      box-shadow: 0 8px 28px rgba(0,0,0,.4);
+    }
+    #iyaYoutubePlayer,
+    #iyaYoutubePlayer iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Separate volume slider so it can remain if the YouTube player is removed. */
+    #iyaMusicVolumeControl {
+      position: fixed;
+      z-index: 40;
+      top: max(140px, calc(env(safe-area-inset-top) + 140px));
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      color: var(--gold);
+      background: rgba(25,21,28,.92);
+      border: 1px solid rgba(235,212,164,.45);
+      border-radius: 30px;
+      box-shadow: 0 6px 22px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font: 17px/1 system-ui, sans-serif;
+    }
+    #iyaMusicVolume {
+      width: 110px;
+      margin: 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      #iyaMusicPlayer {
+        width: 145px;
+        right: 10px;
+        top: max(10px, env(safe-area-inset-top));
+      }
+      #iyaMusicVolumeControl {
+        top: max(100px, calc(env(safe-area-inset-top) + 100px));
+        right: 10px;
+        padding: 7px 10px;
+      }
+      #iyaMusicVolume {
+        width: 85px;
       }
     }
   </style>
@@ -722,6 +786,95 @@
         }
       }
       renderCounter();
+    })();
+  </script>
+
+  <!-- SEPARATE VOLUME CONTROL BLOCK
+       Keep this block if you remove the YouTube player block below. -->
+  <div id="iyaMusicVolumeControl" aria-label="Music volume control">
+    <span aria-hidden="true">♪</span>
+    <input
+      id="iyaMusicVolume"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="Music volume"
+    >
+  </div>
+
+  <script>
+    (() => {
+      const volumeSlider = document.getElementById("iyaMusicVolume");
+
+      volumeSlider.addEventListener("input", () => {
+        const player = window.iyaYoutubePlayer;
+
+        if (player && typeof player.setVolume === "function") {
+          player.setVolume(Number(volumeSlider.value));
+        }
+      });
+    })();
+  </script>
+
+  <!-- YOUTUBE PLAYER BLOCK
+       Remove this entire block if you no longer want the visible YouTube player.
+       The volume slider above will remain, but will no longer control music. -->
+  <div id="iyaMusicPlayer">
+    <div id="iyaYoutubePlayer"></div>
+  </div>
+
+  <script>
+    (() => {
+      let iyaMusicStarted = false;
+
+      function startIyaMusic() {
+        const player = window.iyaYoutubePlayer;
+
+        if (!player || iyaMusicStarted) return;
+
+        iyaMusicStarted = true;
+        player.playVideo();
+
+        document.removeEventListener("pointerdown", startIyaMusic);
+        document.removeEventListener("keydown", startIyaMusic);
+      }
+
+      // The YouTube API calls this global function when it has loaded.
+      window.onYouTubeIframeAPIReady = function () {
+        const volumeSlider = document.getElementById("iyaMusicVolume");
+
+        window.iyaYoutubePlayer = new YT.Player("iyaYoutubePlayer", {
+          videoId: "y8JsePh2kjs",
+          playerVars: {
+            autoplay: 1,
+            controls: 1,
+            loop: 0,
+            playsinline: 1,
+            rel: 0,
+            enablejsapi: 1
+          },
+          events: {
+            onReady: function (event) {
+              event.target.setVolume(Number(volumeSlider.value));
+
+              // Attempt autoplay as soon as the player is ready.
+              // Some browsers may require the visitor's first interaction.
+              event.target.playVideo();
+            }
+          }
+        });
+      };
+
+      // If autoplay is blocked, try again on the visitor's first interaction.
+      // This means the music can begin as they start swiping the wrapper.
+      document.addEventListener("pointerdown", startIyaMusic);
+      document.addEventListener("keydown", startIyaMusic);
+
+      // Load the YouTube IFrame Player API.
+      const youtubeAPI = document.createElement("script");
+      youtubeAPI.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(youtubeAPI);
     })();
   </script>
 </body>
