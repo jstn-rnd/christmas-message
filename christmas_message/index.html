@@ -779,6 +779,40 @@
       animation: wrapper-open .9s ease forwards;
     }
 
+    /* Single pendant display */
+    #sharedPendant {
+      position: absolute;
+      z-index: 0;
+      top: 55%;
+      left: 50%;
+      width: min(100%, 360px);
+      height: clamp(220px, 38vh, 340px);
+      object-fit: contain;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: .13;
+      transition: opacity .3s ease-in-out;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .15));
+    }
+    
+    /* Main pendant appearance */
+    #sharedPendant.pendant-image {
+      opacity: 1;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+    }
+    
+    /* Watermark appearance */
+    #sharedPendant.pendant-watermark {
+      opacity: .13;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .15));
+    }
+    
+    /* Keep message content above the shared pendant */
+    .message-pages {
+      position: relative;
+      z-index: 1;
+    }
+
     @keyframes wrapper-open {
       0% { transform: scale(1); }
       45% { transform: scale(1.04) rotateX(8deg); }
@@ -933,18 +967,24 @@
     <article class="card" aria-labelledby="title">
 
       <div class="ornament" aria-hidden="true"></div>
-
+      <img
+        src="pendant.png"
+        alt=""
+        id="sharedPendant"
+        class="pendant-watermark"
+        aria-hidden="true"
+      >
       <div class="message-pages" id="messagePages">
 
         <!-- PAGE 1: CHRISTMAS COVER -->
         <section class="message-page active" data-page="0">
 
-          <img
+          <!-- <img
             src="pendant.png"
             alt=""
             class="pendant-watermark"
             aria-hidden="true"
-          >
+          > -->
 
           <div class="eyebrow">A Christmas wish</div>
 
@@ -968,12 +1008,12 @@
         <!-- PAGE 2: THE PENDANT, PART 1 -->
         <section class="message-page" data-page="1">
 
-          <img
+          <!-- <img
             src="pendant.png"
             alt=""
             class="pendant-watermark"
             aria-hidden="true"
-          >
+          > -->
 
           <div class="eyebrow">A little something to keep</div>
 
@@ -996,12 +1036,12 @@
         <!-- PAGE 3: THE PENDANT, PART 2 -->
         <section class="message-page" data-page="2">
 
-          <img
+          <!-- <img
             src="pendant.png"
             alt=""
             class="pendant-watermark"
             aria-hidden="true"
-          >
+          > -->
 
           <div class="eyebrow">A little something to keep</div>
 
@@ -1033,11 +1073,11 @@
 
           <div class="pendant-stage">
           </div>
-          <img
+          <!-- <img
             src="pendant.png"
             alt="Pendant"
             class="pendant-image"
-          >
+          > -->
 
           <p class="pendant-caption">
             A little reminder of the warmth you carry with you.
@@ -1048,12 +1088,12 @@
         <!-- PAGE 5: ORIGINAL LETTER, PART 1 -->
         <section class="message-page" data-page="4">
 
-          <img
+          <!-- <img
             src="pendant.png"
             alt=""
             class="pendant-watermark"
             aria-hidden="true"
-          >
+          > -->
 
           <div class="eyebrow">A letter from my heart</div>
 
@@ -1078,12 +1118,12 @@
         <!-- PAGE 6: ORIGINAL LETTER, PART 2 -->
         <section class="message-page" data-page="5">
 
-          <img
+          <!-- <img
             src="pendant.png"
             alt=""
             class="pendant-watermark"
             aria-hidden="true"
-          >
+          > -->
 
           <div class="eyebrow">A letter from my heart</div>
 
@@ -1514,11 +1554,18 @@
       let currentPage = 0;
       let touchStartX = 0;
       let touchStartY = 0;
+      const sharedPendant = document.getElementById("sharedPendant");
 
       function showMessagePage(index) {
         if (index < 0 || index >= messagePages.length) return;
 
         currentPage = index;
+        
+        // Change the shared pendant appearance based on the active page.
+        const isMainPendantPage = currentPage === 3;
+        
+        sharedPendant.classList.toggle("pendant-image", isMainPendantPage);
+        sharedPendant.classList.toggle("pendant-watermark", !isMainPendantPage);
 
         messagePages.forEach((page, i) => {
           page.classList.toggle("active", i === currentPage);
