@@ -621,40 +621,40 @@
     }
 
     /* Page 2: Main pendant image */
-    .pendant-image {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 1;
-      transition: opacity .3s ease-in-out;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
-    }
-
-    /* Other pages: Same pendant as a background watermark */
+    .pendant-image,
     .pendant-watermark {
-      position: absolute;
-      z-index: -1;
-      top: 50%;
-      left: 50%;
-      width: min(100%, 360px);
-      height: clamp(220px, 38vh, 340px);
-      object-fit: contain;
-      transform: translate(-50%, -50%);
-      opacity: .13;
-      pointer-events: none;
-      transition: opacity .3s ease-in-out;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .15));
+        position: absolute;
+        top: 420px;
+        left: 50%;
+        height: 520px;
+        width: auto;
+        max-width: 90%;
+        object-fit: contain;
+        transform: translateX(-50%);
+        pointer-events: none;
+        transition: opacity .3s ease-in-out;
+    }
+    
+    .pendant-image {
+        opacity: 1;
+        z-index: 1;
+        filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+    }
+    
+    .pendant-watermark {
+        opacity: .12;
+        z-index: -1;
     }
 
     /* Pendant caption */
     .pendant-caption {
-      max-width: 340px;
-      margin: 8px 0 0;
-      color: var(--muted);
-      font: 13px/1.7 system-ui, sans-serif;
-      letter-spacing: .025em;
-      text-align: center;
+        position: absolute;
+        top: 970px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85%;
+        text-align: center;
+        z-index: 2;
     }
 
     .letter-navigation {
