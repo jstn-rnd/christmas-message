@@ -52,26 +52,27 @@
       top: max(16px, env(safe-area-inset-top));
       right: 16px;
       z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
       border: 1px solid rgba(235, 212, 164, .3);
-      border-radius: 30px;
+      border-radius: 50%;
       background: rgba(25, 21, 28, .85);
       color: var(--gold);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      font: 13px system-ui, sans-serif;
+      font: 18px system-ui, sans-serif;
       cursor: pointer;
     }
-
+    
     .music-toggle[hidden] {
       display: none;
     }
-
+    
     .music-toggle:active {
-      transform: scale(.96);
+      transform: scale(.92);
     }
 
     /* Snowfall */
@@ -708,7 +709,8 @@
       .music-toggle {
         top: max(12px, env(safe-area-inset-top));
         right: 12px;
-        padding: 8px 11px;
+        width: 42px;
+        height: 42px;
       }
 
       .letter-navigation {
@@ -745,8 +747,8 @@
     aria-pressed="false"
     hidden
   >
-    <span id="musicIcon" aria-hidden="true">♫</span>
-    <span id="musicLabel">Music on</span>
+    <span id="musicIcon" aria-hidden="true">🔊</span>
+    <!-- <span id="musicLabel">Music on</span> -->
   </button>
 
   <div class="snow" aria-hidden="true" id="snow"></div>
@@ -926,15 +928,14 @@
 
       function updateMusicToggle() {
         const isPlaying = !backgroundMusic.paused && !backgroundMusic.muted;
-
-        musicIcon.textContent = isPlaying ? "♪" : "♫";
-        musicLabel.textContent = isPlaying ? "Music on" : "Music off";
-
+      
+        musicIcon.textContent = isPlaying ? "🔊" : "🔇";
+      
         musicToggle.setAttribute(
           "aria-label",
-          isPlaying ? "Mute music" : "Play music"
+          isPlaying ? "Mute music" : "Unmute music"
         );
-
+      
         musicToggle.setAttribute(
           "aria-pressed",
           String(!isPlaying)
