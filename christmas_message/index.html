@@ -701,19 +701,24 @@
     } */
 
     /* Keep navigation controls anchored at the bottom of the card */
-    .letter-navigation {
+    .letter-navigation {  
       position: absolute;
       left: 50%;
       bottom: 92px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
       transform: translateX(-50%);
-      margin-top: 0;
+      margin: 0;
     }
     
     .page-hint {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 55px;
+      bottom: 45px;
       margin-top: 0;
       text-align: center;
     }
@@ -721,7 +726,7 @@
     #messageResetButton {
       position: absolute;
       left: 50%;
-      bottom: 12px;
+      bottom: 25px;
       transform: translateX(-50%);
       margin-top: 0;
       white-space: nowrap;
