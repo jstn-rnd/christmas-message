@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#19151c">
   <meta name="description" content="A little Christmas surprise for Iya.">
   <title>For My One &amp; Only, Iya ❤️</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
 
   <style>
     :root {
@@ -57,22 +58,32 @@
       display: grid;
       place-items: center;
       padding: 0;
-      border: 1px solid rgba(235, 212, 164, .3);
+      border: 1px solid rgba(235, 212, 164, .22);
       border-radius: 50%;
-      background: rgba(25, 21, 28, .85);
+      background: rgba(25, 21, 28, .35);
       color: var(--gold);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font: 18px system-ui, sans-serif;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 17px;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+      transition:
+        background .25s ease,
+        border-color .25s ease,
+        transform .25s ease;
     }
     
-    .music-toggle[hidden] {
-      display: none;
+    .music-toggle:hover {
+      background: rgba(25, 21, 28, .6);
+      border-color: rgba(235, 212, 164, .5);
     }
     
     .music-toggle:active {
       transform: scale(.92);
+    }
+    
+    .music-toggle[hidden] {
+      display: none;
     }
 
     /* Snowfall */
@@ -747,8 +758,7 @@
     aria-pressed="false"
     hidden
   >
-    <span id="musicIcon" aria-hidden="true">🔊</span>
-    <!-- <span id="musicLabel">Music on</span> -->
+    <i class="fa-solid fa-volume-high" id="musicIcon" aria-hidden="true"></i>
   </button>
 
   <div class="snow" aria-hidden="true" id="snow"></div>
@@ -919,7 +929,7 @@
       const backgroundMusic = document.getElementById("backgroundMusic");
       const musicToggle = document.getElementById("musicToggle");
       const musicIcon = document.getElementById("musicIcon");
-      const musicLabel = document.getElementById("musicLabel");
+      // const musicLabel = document.getElementById("musicLabel");
 
       backgroundMusic.volume = 0.35;
       backgroundMusic.loop = false;
@@ -929,7 +939,9 @@
       function updateMusicToggle() {
         const isPlaying = !backgroundMusic.paused && !backgroundMusic.muted;
       
-        musicIcon.textContent = isPlaying ? "🔊" : "🔇";
+        musicIcon.className = isPlaying
+          ? "fa-solid fa-volume-high"
+          : "fa-solid fa-volume-xmark";
       
         musicToggle.setAttribute(
           "aria-label",
